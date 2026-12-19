@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+	
+<head>
+
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
+		<title>logins</title>
+		
+		<!-- Favicon -->
+		<link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+		
+		<!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="style.css">
+	<style>@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: 'Poppins', sans-serif;
+		}
+		
+		body {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	background: url('assets/ddf.jpg') no-repeat center center fixed;
+	background-size: cover;
+	overflow: hidden;
+}
+
+
+		
+		/* ======- FORM -======= */
+		.wrapper {
+			position: relative;
+			width: 400px;
+			height: 500px;
+		}
+		
+		/* Form color */
+		.form-wrapper {
+			position: absolute;
+			top: 0;
+			left: 0;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			width: 100%;
+			height: 100%;
+			background: #ffffff;
+			border-radius: 25px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+		}
+		/* Form animations */
+		.wrapper.animate-signUp .form-wrapper.sign-in {
+			transform: rotate(7deg);
+			animation: animateRotate .7s ease-in-out forwards;
+			animation-delay: .3s;
+		}
+		
+		.wrapper.animate-signIn .form-wrapper.sign-in {
+			animation: animateSignIn 1.5s ease-in-out forwards;
+		}
+		
+		@keyframes animateSignIn {
+			0% {
+				transform: translateX(0);
+			}
+		
+			50% {
+				transform: translateX(-500px);
+			}
+		
+			100% {
+				transform: translateX(0) rotate(7deg);
+			}
+		}
+		
+		.wrapper .form-wrapper.sign-up {
+			transform: rotate(7deg);
+		}
+		
+		.wrapper.animate-signIn .form-wrapper.sign-up {
+			animation: animateRotate .7s ease-in-out forwards;
+			animation-delay: .3s;
+		}
+		
+		@keyframes animateRotate {
+			0% {
+				transform: rotate(7deg);
+			}
+		
+			100% {
+				transform: rotate(0);
+				z-index: 1;
+			}
+		}
+		
+		.wrapper.animate-signUp .form-wrapper.sign-up {
+			animation: animateSignUp 1.5s ease-in-out forwards;
+		}
+		
+		@keyframes animateSignUp {
+			0% {
+				transform: translateX(0);
+				z-index: 1;
+			}
+		
+			50% {
+				transform: translateX(500px);
+			}
+		
+			100% {
+				transform: translateX(0) rotate(7deg);
+			}
+		}
+		/* Heading text */
+		h2 {
+			font-size: 30px;
+			color: #1E2022;
+			text-align: center;
+		}
+		/* Input text */
+		.input-group {
+			position: relative;
+			width: 320px;
+			margin: 30px 0;
+		}
+		
+		.input-group label {
+			position: absolute;
+			top: 50%;
+			left: 5px;
+			transform: translateY(-50%);
+			font-size: 16px;
+			color: #1E2022;
+			padding: 0 5px;
+			pointer-events: none;
+			transition: .5s;
+		}
+		
+		.input-group input {
+			width: 100%;
+			height: 40px;
+			font-size: 16px;
+			color: #1E2022;
+			padding: 0 10px;
+			background: transparent;
+			border: 1px solid #1E2022;
+			outline: none;
+			border-radius: 5px;
+		}
+		/* Input label color */
+		.input-group input:focus~label,
+		.input-group input:valid~label {
+			top: 0;
+			font-size: 12px;
+			background: #F0F5F9;
+		}
+		
+		.forgot-pass {
+			margin: -15px 0 15px;
+		}
+		/* Forgot password text */
+		.forgot-pass a {
+			color: #1E2022;
+			font-size: 14px;
+			text-decoration: none;
+		}
+		
+		.forgot-pass a:hover {
+			text-decoration: underline;
+		}
+		/* Button */
+		.btn {
+			position: relative;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 40px;
+			background: linear-gradient(to right, #3423ff, #7b72f9b0);
+			box-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+			font-size: 16px;
+			color: #F0F5F9;
+			font-weight: 500;
+			cursor: pointer;
+			border-radius: 5px;
+			border: none;
+			outline: none;
+		}
+		.btn1 {
+			position: relative;
+			top: 0;
+			left: 0;
+			width: 28%;
+			height: 25px; 
+			margin-top: 15px;
+			background: linear-gradient(to right, #3423ff, #7b72f9b0);
+			box-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+			font-size: 16px;
+			color: #F0F5F9;
+			font-weight: 500;
+			cursor: pointer;
+			border-radius: 5px;
+			border: none;
+			outline: none;
+		}
+		
+		.sign-link {
+			font-size: 14px;
+			text-align: center;
+			margin: 25px 0;
+		}
+		/* Sign link text */
+		.sign-link p {
+			color: #1E2022;
+		}
+		
+		.sign-link p a {
+			color: #4592AF;
+			text-decoration: none;
+			font-weight: 600;
+		}
+		
+		.sign-link p a:hover {
+			text-decoration: underline;
+		}
+
+        .yz{
+            margin-left: 48px;
+            color: grey;
+        }
+		/* Success Pop-up Styles */
+.success-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px;
+    background-color: #28a745; /* Green color */
+    color: white;
+    border-radius: 5px;
+    font-size: 16px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    text-align: center;
+}
+
+		
+		
+		</style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <div class="form-wrapper sign-up">
+            <form action="">
+                <h2>Sign Up</h2>
+                <div class="input-group">
+                    <input type="text" required>
+                    <label for="">Username</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" required>
+                    <label for="">Email</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" required>
+                    <label for="">Password</label>
+                </div>
+                <button type="submit" class="btn">Sign Up</button>
+                <div class="sign-link">
+                    <p>Already have an account? <a href="#" class="signIn-link">Sign In</a></p>
+                </div>
+            </form>
+        </div>
+
+        <div class="form-wrapper forgot-password">
+            <form action="">
+                <h2>Forgot Password</h2>
+				  
+                <div class="input-group">
+                    <input type="Email " >
+                    <label for="">Email Address</label>
+                </div>
+               
+                <button type="submit" class="btn">Reset Password</button>
+                <div class="sign-link">
+                    <p><a href="logins.asp" class="back-to-logins-link">Back to logins</a></p>
+                </div>
+                <p class="yz text-center">No worries, we will send you <br><span class="text-center">reset instructions.</span> </p>
+            </form>
+        </div>
+    </div>
+<!-- Success Pop-up (hidden by default) -->
+<div class="success-popup" id="success-popup">
+    <p>Password Reset Successfully!</p>
+</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
+<script>// Function to show the success popup
+    const resetButton = document.querySelector('.form-wrapper.forgot-password .btn'); // Update to target the correct button
+    const successPopup = document.getElementById('success-popup');
+    
+    resetButton.addEventListener('click', (event) => {
+        event.preventDefault(); // Prevent the form submission
+        
+        // Show success popup
+        successPopup.style.display = 'block';
+        
+        // Hide the popup after 3 seconds
+        setTimeout(() => {
+            successPopup.style.display = 'none';
+        }, 3000);
+    });
+    
+        </script>
